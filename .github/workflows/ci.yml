@@ -32,7 +32,14 @@ jobs:
       - run: make lint
       - run: make typecheck
       - name: Tests (synthetic data, no download)
-        run: make test
+        # Failures are also written as annotations, which are readable without signing in.
+        run: |
+          set -o pipefail
+          cd ml && python -m pytest -q -rf --tb=line 2>&1 | tee ../pytest.log
+      - name: Report test failures
+        if: failure()
+        run: |
+          grep -E "^(FAILED|ERROR) |^/.*:[0-9]+: " pytest.log | head -20 | sed 's/^/::error::/' || true
 
   backend:
     name: API (lint, types, tests)
