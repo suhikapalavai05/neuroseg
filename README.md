@@ -26,6 +26,11 @@
 > decision.** The models were trained on a small public research dataset with a reduced CPU
 > budget. They fail in ways a clinician would not, and this README shows where.
 
+**Live demo: [neuroseg.vercel.app](https://neuroseg.vercel.app)** (web app on Vercel, API on
+Render's free tier). The hosted API serves only the ResNet34 model and has no Grad-CAM, to fit
+in 512 MB; after about 15 minutes without visitors it sleeps, so the first request can take
+around a minute. Run it locally with Docker for the full feature set.
+
 <p align="center">
   <img src="docs/assets/before-after.gif" alt="Four held-out test slices. A wipe reveals the expert outline (green, wide) and the model outline (rose, thin): Dice 0.96, 0.94 and 0.92 on three of them, and a complete miss on the fourth." width="420">
   <br><sub>Held-out test slices: expert outline in green, model in rose. The fourth case is a confident miss.</sub>
@@ -259,6 +264,19 @@ patients ([model card](docs/MODEL_CARD.md)):
 4.1e-6, identical masks, identical Grad-CAM.
 
 ## Quickstart
+
+<details>
+<summary><b>Hosted demo (Render + Vercel)</b></summary>
+
+- **API:** a Render web service (free plan, Docker) built from
+  [`deploy/render.Dockerfile`](deploy/render.Dockerfile), with health check `/api/health`. It
+  bakes in the ResNet34 files from `deploy/models/` (the only model files in git; refresh them
+  with `make deploy-models`) and runs the job queue in-process, without Redis or PyTorch.
+- **Web:** a Vercel project with root directory `frontend`, runtime variable
+  `NEUROSEG_API_URL=https://neuroseg-api.onrender.com` and build variable
+  `NEXT_PUBLIC_MAX_UPLOAD_MB=4` (Vercel functions accept request bodies up to 4.5 MB).
+
+</details>
 
 <details open>
 <summary><b>Docker (web + API + worker + Redis)</b></summary>
