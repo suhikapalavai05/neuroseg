@@ -1,0 +1,46 @@
+{
+  "source": "LGG MRI Segmentation (Buda et al. 2019; TCGA-LGG via TCIA), CC BY-NC-SA 4.0",
+  "note": "Held-out test-set slices. Reference Dice from reports/unet_resnet34.",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "Large lesion",
+      "description": "A large FLAIR-hyperintense lesion; the model segments it well.",
+      "tumor_px": 4519,
+      "reference_dice_resnet34": 0.958,
+      "split": "test"
+    },
+    {
+      "id": "case-02",
+      "title": "Medium lesion",
+      "description": "A medium-sized lesion.",
+      "tumor_px": 1269,
+      "reference_dice_resnet34": 0.939,
+      "split": "test"
+    },
+    {
+      "id": "case-03",
+      "title": "Small lesion",
+      "description": "A small lesion, the size class where the model is weakest overall.",
+      "tumor_px": 852,
+      "reference_dice_resnet34": 0.921,
+      "split": "test"
+    },
+    {
+      "id": "case-04",
+      "title": "Hard case",
+      "description": "A failure case kept on purpose: the model misses most of this lesion.",
+      "tumor_px": 1590,
+      "reference_dice_resnet34": 0.0,
+      "split": "test"
+    },
+    {
+      "id": "case-05",
+      "title": "No lesion",
+      "description": "A slice without tumor; the expected output is an empty mask.",
+      "tumor_px": 0,
+      "reference_dice_resnet34": 1.0,
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "unet_scratch",
+  "model": "unet_scratch",
+  "recipe": "cpu-budget",
+  "split": "test",
+  "split_fingerprint": "213e237caaf0af8d",
+  "checkpoint": "best.pt",
+  "checkpoint_epoch": 11,
+  "threshold": 0.5,
+  "img_size": 128,
+  "eval_resolution": "native (256x256), probabilities upsampled bilinearly",
+  "inference_seconds": 35.1,
+  "metrics": {
+    "n_patients": 16,
+    "dice": {
+      "mean": 0.5527196595016268,
+      "std": 0.3251665642132514,
+      "n": 16
+    },
+    "iou": {
+      "mean": 0.4419081231592821,
+      "std": 0.28903614062755684,
+      "n": 16
+    },
+    "precision": {
+      "mean": 0.6378554948642956,
+      "std": 0.31424373572339076,
+      "n": 15
+    },
+    "recall": {
+      "mean": 0.6075859725074578,
+      "std": 0.39004943338878034,
+      "n": 16
+    },
+    "dice_tumor_slices": {
+      "mean": 0.5043979067098427,
+      "std": 0.30220544449600223,
+      "n": 16
+    },
+    "fp_slice_rate": {
+      "mean": 0.13308785187255026,
+      "std": 0.10661711490766315,
+      "n": 16
+    },
+    "slice_level": {
+      "n_slices": 501,
+      "n_tumor_slices": 168,
+      "mean_dice_all_slices": 0.7509155629331066,
+      "mean_dice_tumor_slices": 0.5131470061278955,
+      "pooled_dice": 0.7073554127533366
+    }
+  },
+  "train": {
+    "name": "unet_scratch",
+    "recipe": "cpu-budget",
+    "model": "unet_scratch",
+    "params": 7763041,
+    "best_epoch": 11,
+    "best_val_dice_patient": 0.6901902970449036,
+    "epochs_run": 12,
+    "train_minutes": 611.24,
+    "train_patients": 78,
+    "train_slices": 1947,
+    "val_patients": 16,
+    "img_size": 128,
+    "device": "cpu",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "amp_used": false
+  }
+}

@@ -1,0 +1,61 @@
+# NeuroSeg: frontend + API + worker + Redis.
+#   1. make export        (writes models/*.onnx, *_gradcam.pt2, manifest.json)
+#   2. docker compose up --build
+#   3. open http://localhost:3000   (API docs: http://localhost:3000/api/docs)
+# Educational project. Not a medical device.
+
+x-backend-env: &backend-env
+  NEUROSEG_REDIS_URL: redis://redis:6379/0
+  NEUROSEG_MODELS_DIR: /models
+  NEUROSEG_DEFAULT_MODEL: ${NEUROSEG_DEFAULT_MODEL:-unet_resnet34}
+  NEUROSEG_LOG_LEVEL: ${NEUROSEG_LOG_LEVEL:-INFO}
+  NEUROSEG_ONNX_THREADS: ${NEUROSEG_ONNX_THREADS:-2}
+  NEUROSEG_RESULT_TTL_S: ${NEUROSEG_RESULT_TTL_S:-1800}
+  NEUROSEG_INPUT_TTL_S: ${NEUROSEG_INPUT_TTL_S:-300}
+
+services:
+  redis:
+    image: redis:7-alpine
+    # Ephemeral by design: no RDB snapshots, no AOF. Uploads and results never touch disk.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb",
+              "--maxmemory-policy", "volatile-ttl"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: { context: ./backend, target: api }
+    environment:
+      <<: *backend-env
+      NEUROSEG_RUN_WORKER_IN_API: "false"
+      # Only the frontend proxy can reach the API (port not published), so its
+      # X-Forwarded-For is trusted for rate limiting.
+      NEUROSEG_TRUST_PROXY_HEADERS: "true"
+      NEUROSEG_RATE_LIMIT_SEGMENT: ${NEUROSEG_RATE_LIMIT_SEGMENT:-20}
+    volumes: ["./models:/models:ro"]
+    depends_on:
+      redis: { condition: service_healthy }
+    expose: ["8000"]
+    restart: unless-stopped
+
+  worker:
+    build: { context: ./backend, target: worker }
+    environment:
+      <<: *backend-env
+      NEUROSEG_WORKER_CONCURRENCY: ${NEUROSEG_WORKER_CONCURRENCY:-1}
+    volumes: ["./models:/models:ro"]
+    depends_on:
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    build: { context: ./frontend }
+    environment:
+      NEUROSEG_API_URL: http://api:8000
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped

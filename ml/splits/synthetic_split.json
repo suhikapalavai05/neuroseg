@@ -1,0 +1,50 @@
+{
+  "created": "2026-12-17T06:49:20+00:00",
+  "fingerprint": "aedb77d7daf0a385",
+  "stats": {
+    "train": {
+      "patients": 12,
+      "slices": 288,
+      "tumor_slices": 56
+    },
+    "val": {
+      "patients": 2,
+      "slices": 48,
+      "tumor_slices": 10
+    },
+    "test": {
+      "patients": 2,
+      "slices": 48,
+      "tumor_slices": 9
+    }
+  },
+  "data_root": "synthetic/lgg_like",
+  "seed": 42,
+  "val_frac": 0.15,
+  "test_frac": 0.15,
+  "unit": "patient",
+  "splits": {
+    "train": [
+      "SYNTH_001",
+      "SYNTH_002",
+      "SYNTH_003",
+      "SYNTH_004",
+      "SYNTH_005",
+      "SYNTH_007",
+      "SYNTH_008",
+      "SYNTH_009",
+      "SYNTH_010",
+      "SYNTH_011",
+      "SYNTH_014",
+      "SYNTH_015"
+    ],
+    "val": [
+      "SYNTH_006",
+      "SYNTH_012"
+    ],
+    "test": [
+      "SYNTH_013",
+      "SYNTH_016"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# Model B — U-Net with an ImageNet-pretrained ResNet34 encoder (segmentation_models_pytorch).
+name: unet_resnet34
+recipe: full
+seed: 42
+output_dir: ml/runs
+data:
+  root: raw/lgg
+  split_file: ml/splits/lgg_split.json
+  img_size: 256
+  num_workers: 4
+  empty_slice_keep: 1.0
+model:
+  name: unet_resnet34
+  encoder_weights: imagenet
+  dropout: 0.2
+train:
+  epochs: 30
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  amp: true
+  dice_weight: 1.0
+  bce_weight: 1.0
+  early_stop_patience: 8

@@ -1,0 +1,18 @@
+# Seconds-long smoke run on the synthetic fallback data (CI / offline). Metrics are meaningless.
+name: smoke_synthetic
+seed: 0
+output_dir: ml/runs
+data:
+  root: synthetic/lgg_like
+  split_file: ml/splits/synthetic_split.json
+  img_size: 128
+  num_workers: 0
+model:
+  name: unet_scratch
+  base_channels: 8
+  dropout: 0.1
+train:
+  epochs: 2
+  batch_size: 8
+  amp: false
+  max_steps_per_epoch: 5

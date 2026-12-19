@@ -1,0 +1,25 @@
+# CPU budget variant of unet_scratch.yaml (no GPU available): 128 px, 50% of tumor-free train slices, 12 epochs.
+name: unet_scratch
+recipe: cpu-budget
+seed: 42
+output_dir: ml/runs
+data:
+  root: raw/lgg                      # relative to $NEUROSEG_DATA_DIR
+  split_file: ml/splits/lgg_split.json
+  img_size: 128
+  num_workers: 0
+  empty_slice_keep: 0.5
+model:
+  name: unet_scratch
+  base_channels: 32
+  dropout: 0.2
+train:
+  epochs: 12
+  batch_size: 16
+  lr: 1.0e-3   # from-scratch nets tolerate (and need) a higher peak LR
+  weight_decay: 1.0e-4
+  amp: true
+  dice_weight: 1.0
+  bce_weight: 1.0
+  early_stop_patience: 4
+  num_threads: 6

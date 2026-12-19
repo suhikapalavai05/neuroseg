@@ -1,0 +1,24 @@
+{
+  "name": "unet_scratch",
+  "recipe": "cpu-budget",
+  "mc_samples": 10,
+  "dropout_p": 0.2,
+  "dice_deterministic": {
+    "mean": 0.5527196595016268,
+    "std": 0.3251665642132514
+  },
+  "dice_mc_mean": {
+    "mean": 0.5526387489433606,
+    "std": 0.32513838070093753
+  },
+  "pixel_auroc_entropy_vs_error": 0.9139999987496669,
+  "pixel_sample_size": 1002000,
+  "pixel_error_rate": 0.005820359281437126,
+  "slice_spearman_entropy_vs_1_minus_dice": {
+    "rho": -0.4439203500783076,
+    "p": 1.6688616135709837e-09,
+    "n_slices": 168
+  },
+  "ece_deterministic": 0.00460190487330743,
+  "ece_mc_mean": 0.004048242062969251
+}

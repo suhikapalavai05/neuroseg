@@ -1,0 +1,235 @@
+{
+  "tumor_slices_by_size": [
+    {
+      "bin": "small (<500 px)",
+      "n": 34,
+      "mean_dice": 0.2809,
+      "missed_fraction": 0.5294
+    },
+    {
+      "bin": "500-1500 px",
+      "n": 61,
+      "mean_dice": 0.4599,
+      "missed_fraction": 0.3607
+    },
+    {
+      "bin": "1500-3000 px",
+      "n": 41,
+      "mean_dice": 0.5318,
+      "missed_fraction": 0.3171
+    },
+    {
+      "bin": ">3000 px",
+      "n": 32,
+      "mean_dice": 0.8377,
+      "missed_fraction": 0.0
+    }
+  ],
+  "tumor_slices_by_position": {
+    "middle": {
+      "n": 148,
+      "mean_dice": 0.5731
+    },
+    "edge": {
+      "n": 20,
+      "mean_dice": 0.0697
+    }
+  },
+  "empty_slices": {
+    "n": 333,
+    "fp_slices": 43,
+    "fp_slice_rate": 0.1291,
+    "median_fp_px": 202.0
+  },
+  "worst": {
+    "k": 20,
+    "kinds": {
+      "missed": 15,
+      "false positive": 5
+    },
+    "small_tumor": 0,
+    "edge_slice": 6
+  },
+  "worst_slices": [
+    {
+      "patient_id": "TCGA_CS_6668",
+      "slice_idx": 27,
+      "rel_pos": 0.963,
+      "gt_px": 0,
+      "pred_px": 5418,
+      "dice": 0.0,
+      "err_px": 5418
+    },
+    {
+      "patient_id": "TCGA_CS_4944",
+      "slice_idx": 19,
+      "rel_pos": 0.9474,
+      "gt_px": 0,
+      "pred_px": 3203,
+      "dice": 0.0,
+      "err_px": 3203
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 20,
+      "rel_pos": 0.6129,
+      "gt_px": 2303,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 2303
+    },
+    {
+      "patient_id": "TCGA_DU_7294",
+      "slice_idx": 11,
+      "rel_pos": 0.303,
+      "gt_px": 0,
+      "pred_px": 2283,
+      "dice": 0.0,
+      "err_px": 2283
+    },
+    {
+      "patient_id": "TCGA_DU_A5TP",
+      "slice_idx": 30,
+      "rel_pos": 0.7838,
+      "gt_px": 1896,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1896
+    },
+    {
+      "patient_id": "TCGA_HT_A616",
+      "slice_idx": 17,
+      "rel_pos": 0.5926,
+      "gt_px": 1856,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1856
+    },
+    {
+      "patient_id": "TCGA_CS_6668",
+      "slice_idx": 28,
+      "rel_pos": 1.0,
+      "gt_px": 0,
+      "pred_px": 1771,
+      "dice": 0.0,
+      "err_px": 1771
+    },
+    {
+      "patient_id": "TCGA_HT_A616",
+      "slice_idx": 16,
+      "rel_pos": 0.5556,
+      "gt_px": 1764,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1764
+    },
+    {
+      "patient_id": "TCGA_DU_A5TP",
+      "slice_idx": 31,
+      "rel_pos": 0.8108,
+      "gt_px": 1700,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1700
+    },
+    {
+      "patient_id": "TCGA_FG_A4MU",
+      "slice_idx": 34,
+      "rel_pos": 0.9429,
+      "gt_px": 0,
+      "pred_px": 1646,
+      "dice": 0.0,
+      "err_px": 1646
+    },
+    {
+      "patient_id": "TCGA_CS_6668",
+      "slice_idx": 17,
+      "rel_pos": 0.5926,
+      "gt_px": 1613,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1613
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 22,
+      "rel_pos": 0.6774,
+      "gt_px": 1613,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1613
+    },
+    {
+      "patient_id": "TCGA_CS_6668",
+      "slice_idx": 18,
+      "rel_pos": 0.6296,
+      "gt_px": 1609,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1609
+    },
+    {
+      "patient_id": "TCGA_DU_8166",
+      "slice_idx": 30,
+      "rel_pos": 0.8286,
+      "gt_px": 1590,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1590
+    },
+    {
+      "patient_id": "TCGA_HT_A616",
+      "slice_idx": 18,
+      "rel_pos": 0.6296,
+      "gt_px": 1588,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1588
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 19,
+      "rel_pos": 0.5806,
+      "gt_px": 1584,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1584
+    },
+    {
+      "patient_id": "TCGA_HT_A616",
+      "slice_idx": 15,
+      "rel_pos": 0.5185,
+      "gt_px": 1513,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1513
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 21,
+      "rel_pos": 0.6452,
+      "gt_px": 1503,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1503
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 17,
+      "rel_pos": 0.5161,
+      "gt_px": 1488,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1488
+    },
+    {
+      "patient_id": "TCGA_HT_A5RC",
+      "slice_idx": 23,
+      "rel_pos": 0.7097,
+      "gt_px": 1486,
+      "pred_px": 0,
+      "dice": 0.0,
+      "err_px": 1486
+    }
+  ]
+}

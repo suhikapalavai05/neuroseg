@@ -1,0 +1,70 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-film text-ink antialiased;
+    font-feature-settings: "tnum" 0;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply min-h-screen font-sans;
+    font-variation-settings: "wdth" 100;
+  }
+  :focus-visible {
+    outline: 3px solid #2347c6;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-lightbox :focus-visible {
+    outline-color: #8fb0ff;
+  }
+  ::selection {
+    background: #dce4fa;
+  }
+}
+
+@layer components {
+  /* Headlines: the expanded width axis is the brand. */
+  .display {
+    font-variation-settings: "wdth" 125;
+    font-weight: 780;
+    letter-spacing: -0.012em;
+  }
+  .heading {
+    font-variation-settings: "wdth" 112;
+    font-weight: 680;
+    letter-spacing: -0.006em;
+  }
+  .figures {
+    font-variant-numeric: tabular-nums;
+  }
+  .trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trace 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  .link {
+    @apply text-cobalt underline decoration-cobalt/40 underline-offset-[3px] hover:decoration-cobalt;
+  }
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

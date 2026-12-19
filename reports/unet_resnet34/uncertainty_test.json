@@ -1,0 +1,24 @@
+{
+  "name": "unet_resnet34",
+  "recipe": "cpu-budget",
+  "mc_samples": 10,
+  "dropout_p": 0.2,
+  "dice_deterministic": {
+    "mean": 0.7380372416712584,
+    "std": 0.12397280992896059
+  },
+  "dice_mc_mean": {
+    "mean": 0.7366285511517457,
+    "std": 0.12541738273444378
+  },
+  "pixel_auroc_entropy_vs_error": 0.9078947226872165,
+  "pixel_sample_size": 1002000,
+  "pixel_error_rate": 0.004683632734530938,
+  "slice_spearman_entropy_vs_1_minus_dice": {
+    "rho": 0.0327275790832621,
+    "p": 0.6736501769224164,
+    "n_slices": 168
+  },
+  "ece_deterministic": 0.002615534973898349,
+  "ece_mc_mean": 0.0051631285311717415
+}
