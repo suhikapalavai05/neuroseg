@@ -38,3 +38,5 @@ Thumbs.db
 models/*.onnx
 models/*.pt2
 frontend/*.tsbuildinfo
+# ...except the hosted demo's model (see deploy/models/README.md)
+!deploy/models/*.onnx

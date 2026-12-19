@@ -10,8 +10,7 @@
   <img src="docs/assets/tagline-light.svg" alt="U-Net segments low-grade glioma on brain MRI slices. Dice 0.738 ± 0.124 across 16 held-out patients." height="40">
 </picture>
 
-<!-- After pushing, add the CI badge (replace OWNER/REPO):
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml) -->
+[![CI](https://github.com/suhikapalavai05/neuroseg/actions/workflows/ci.yml/badge.svg)](https://github.com/suhikapalavai05/neuroseg/actions/workflows/ci.yml)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-2347C6?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-2347C6?logo=pytorch&logoColor=white)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-serving-2347C6?logo=onnx&logoColor=white)

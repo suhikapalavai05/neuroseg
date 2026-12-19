@@ -17,12 +17,13 @@ dependencies = [
   "pyyaml>=6",
   "matplotlib>=3.8",
   "tqdm>=4.66",
+  "scipy>=1.11",
 ]
 
 [project.optional-dependencies]
 export = ["onnx>=1.15", "onnxruntime>=1.17"]
 data = ["kagglehub>=0.2"]
-dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "nbformat", "nbclient", "ipykernel"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "pandas-stubs", "nbformat", "nbclient", "ipykernel"]
 
 [tool.setuptools.packages.find]
 include = ["neuroseg*"]

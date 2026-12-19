@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { api, ApiError, runSegmentation, type DemoCase, type JobStatus, type ModelInfo, type SegmentResult } from "@/lib/api";
+import { api, ApiError, MAX_UPLOAD_MB, runSegmentation, type DemoCase, type JobStatus, type ModelInfo, type SegmentResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { fmt, int, MODEL_SHORT, pct } from "@/lib/format";
 import { dice, loadGray, loadRGBA, maskFromGray, maskStats, threshold } from "@/lib/raster";
@@ -20,7 +20,7 @@ import { cssGradient, DEFAULT_VIEW, HEAT, type HeatLayer, type Loaded, type View
 type Source = { kind: "demo"; demo: DemoCase } | { kind: "file"; file: File; preview: string };
 type Phase = { name: "idle" } | { name: "running"; status: JobStatus; position?: number | null } | { name: "error"; message: string } | { name: "done" };
 
-const MAX_MB = 10;
+const MAX_MB = MAX_UPLOAD_MB;
 // Same two rows the API returns, so the list does not shift when the catalogue loads.
 const PLACEHOLDER_MODELS = [{ name: "unet_scratch" }, { name: "unet_resnet34" }] as ModelInfo[];
 const STATUS_TEXT: Record<JobStatus, string> = {

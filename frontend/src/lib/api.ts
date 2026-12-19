@@ -1,6 +1,10 @@
 // Typed client for the NeuroSeg API. All calls are same-origin (/api/*), proxied by Next to the
 // FastAPI service, so the browser never needs CORS or the API's address.
 
+// Upload ceiling shown and enforced in the browser. The API allows 10 MB; hosts with a smaller
+// request-body limit (Vercel functions: 4.5 MB) set NEXT_PUBLIC_MAX_UPLOAD_MB at build time.
+export const MAX_UPLOAD_MB = Number(process.env.NEXT_PUBLIC_MAX_UPLOAD_MB) || 10;
+
 export type JobStatus = "queued" | "running" | "done" | "failed";
 
 export interface SegmentOptions {
@@ -137,7 +141,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function friendly(status: number, detail: string): string {
-  if (status === 413) return "That file is larger than 10 MB. Export a single slice as PNG or JPEG.";
+  if (status === 413) return `That file is larger than ${MAX_UPLOAD_MB} MB. Export a single slice as PNG or JPEG.`;
   if (status === 415) return "That file type is not supported. Use a PNG, JPEG, TIFF, BMP or WebP slice.";
   if (status === 429) return "Too many requests in a minute. Wait a moment and try again.";
   if (status === 502 || status === 503) return "The segmentation service is starting or unavailable. Try again shortly.";

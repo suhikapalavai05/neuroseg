@@ -1,0 +1,354 @@
+{
+  "created": "2026-12-17T19:07:22+00:00",
+  "opset": 17,
+  "torch": "2.16.0+cpu",
+  "disclaimer": "Educational project. Not a medical device. Not for clinical decisions.",
+  "models": {
+    "unet_scratch": {
+      "name": "unet_scratch",
+      "architecture": "unet_scratch",
+      "recipe": "cpu-budget",
+      "checkpoint_epoch": 11,
+      "params": 7763041,
+      "input": {
+        "name": "image",
+        "shape": [
+          "batch",
+          3,
+          128,
+          128
+        ],
+        "dtype": "float32",
+        "channels": [
+          "pre-contrast",
+          "FLAIR",
+          "post-contrast"
+        ],
+        "resize": "cv2.INTER_AREA to img_size",
+        "normalize": {
+          "scale": 0.00392156862745098,
+          "mean": [
+            0.48500001430511475,
+            0.4560000002384186,
+            0.4059999883174896
+          ],
+          "std": [
+            0.2290000021457672,
+            0.2240000069141388,
+            0.22499999403953552
+          ]
+        }
+      },
+      "output": {
+        "name": "logits",
+        "activation": "sigmoid",
+        "threshold": 0.5
+      },
+      "img_size": 128,
+      "files": {
+        "onnx": {
+          "path": "unet_scratch.onnx",
+          "sha256": "d1fc810a26e70caaad5b1880ec72aef2ef9f71940704271bb879e61db946cb24",
+          "mb": 29.6
+        },
+        "onnx_mc": {
+          "path": "unet_scratch_mc.onnx",
+          "sha256": "a5141b5491eb4cb1468a2dee4b58b71fbfcc9892f9aec149d9fb8e18e30e9a42",
+          "dropout_layers": 4,
+          "dropout_p": 0.2
+        },
+        "gradcam_program": {
+          "path": "unet_scratch_gradcam.pt2",
+          "sha256": "5e8c34ffbd69f5570beb0c32d548ff6abe3931202bab338a349c3691b57cef99",
+          "format": "torch.export (.pt2)"
+        }
+      },
+      "parity": {
+        "n_inputs": 8,
+        "max_abs_prob_diff_onnx_vs_torch": 1.3113021850585938e-06,
+        "mask_agreement_onnx_vs_torch": 1.0,
+        "mc_graph_is_stochastic": true,
+        "max_abs_cam_diff_exported_vs_eager": 0.0
+      },
+      "metrics": {
+        "test": {
+          "n_patients": 16,
+          "dice": {
+            "mean": 0.5527196595016268,
+            "std": 0.3251665642132514,
+            "n": 16
+          },
+          "iou": {
+            "mean": 0.4419081231592821,
+            "std": 0.28903614062755684,
+            "n": 16
+          },
+          "precision": {
+            "mean": 0.6378554948642956,
+            "std": 0.31424373572339076,
+            "n": 15
+          },
+          "recall": {
+            "mean": 0.6075859725074578,
+            "std": 0.39004943338878034,
+            "n": 16
+          },
+          "dice_tumor_slices": {
+            "mean": 0.5043979067098427,
+            "std": 0.30220544449600223,
+            "n": 16
+          },
+          "fp_slice_rate": {
+            "mean": 0.13308785187255026,
+            "std": 0.10661711490766315,
+            "n": 16
+          },
+          "slice_level": {
+            "n_slices": 501,
+            "n_tumor_slices": 168,
+            "mean_dice_all_slices": 0.7509155629331066,
+            "mean_dice_tumor_slices": 0.5131470061278955,
+            "pooled_dice": 0.7073554127533366
+          }
+        },
+        "test_tta": {
+          "n_patients": 16,
+          "dice": {
+            "mean": 0.5485551968139439,
+            "std": 0.3259388411312131,
+            "n": 16
+          },
+          "iou": {
+            "mean": 0.4377455496109529,
+            "std": 0.2882391876515793,
+            "n": 16
+          },
+          "precision": {
+            "mean": 0.6388559193071007,
+            "std": 0.31616134924307554,
+            "n": 15
+          },
+          "recall": {
+            "mean": 0.6039096988727155,
+            "std": 0.3913662523911339,
+            "n": 16
+          },
+          "dice_tumor_slices": {
+            "mean": 0.5028034185191861,
+            "std": 0.3015737044704578,
+            "n": 16
+          },
+          "fp_slice_rate": {
+            "mean": 0.12239345959248024,
+            "std": 0.10521424541458797,
+            "n": 16
+          },
+          "slice_level": {
+            "n_slices": 501,
+            "n_tumor_slices": 168,
+            "mean_dice_all_slices": 0.7584099294753659,
+            "mean_dice_tumor_slices": 0.5116867539711805,
+            "pooled_dice": 0.7007055421206153
+          }
+        }
+      },
+      "uncertainty": {
+        "name": "unet_scratch",
+        "recipe": "cpu-budget",
+        "mc_samples": 10,
+        "dropout_p": 0.2,
+        "dice_deterministic": {
+          "mean": 0.5527196595016268,
+          "std": 0.3251665642132514
+        },
+        "dice_mc_mean": {
+          "mean": 0.5526387489433606,
+          "std": 0.32513838070093753
+        },
+        "pixel_auroc_entropy_vs_error": 0.9139999987496669,
+        "pixel_sample_size": 1002000,
+        "pixel_error_rate": 0.005820359281437126,
+        "slice_spearman_entropy_vs_1_minus_dice": {
+          "rho": -0.4439203500783076,
+          "p": 1.6688616135709837e-09,
+          "n_slices": 168
+        },
+        "ece_deterministic": 0.00460190487330743,
+        "ece_mc_mean": 0.004048242062969251
+      }
+    },
+    "unet_resnet34": {
+      "name": "unet_resnet34",
+      "architecture": "unet_resnet34",
+      "recipe": "cpu-budget",
+      "checkpoint_epoch": 8,
+      "params": 24436369,
+      "input": {
+        "name": "image",
+        "shape": [
+          "batch",
+          3,
+          128,
+          128
+        ],
+        "dtype": "float32",
+        "channels": [
+          "pre-contrast",
+          "FLAIR",
+          "post-contrast"
+        ],
+        "resize": "cv2.INTER_AREA to img_size",
+        "normalize": {
+          "scale": 0.00392156862745098,
+          "mean": [
+            0.48500001430511475,
+            0.4560000002384186,
+            0.4059999883174896
+          ],
+          "std": [
+            0.2290000021457672,
+            0.2240000069141388,
+            0.22499999403953552
+          ]
+        }
+      },
+      "output": {
+        "name": "logits",
+        "activation": "sigmoid",
+        "threshold": 0.5
+      },
+      "img_size": 128,
+      "files": {
+        "onnx": {
+          "path": "unet_resnet34.onnx",
+          "sha256": "60e529c1ad08df0b0f47545d20fdd6f652eb19c2f9f0b79b3ab8486ce2fa7c7f",
+          "mb": 93.2
+        },
+        "onnx_mc": {
+          "path": "unet_resnet34_mc.onnx",
+          "sha256": "10ebd8c54f478dfc42f09bb2661f45644cf2f2b2bd3a8e984a9aba7bf091851d",
+          "dropout_layers": 5,
+          "dropout_p": 0.2
+        },
+        "gradcam_program": {
+          "path": "unet_resnet34_gradcam.pt2",
+          "sha256": "d06728db101ba397cee0a9b428b3ee8666846856009d4ec82357997b17382531",
+          "format": "torch.export (.pt2)"
+        }
+      },
+      "parity": {
+        "n_inputs": 8,
+        "max_abs_prob_diff_onnx_vs_torch": 4.112720489501953e-06,
+        "mask_agreement_onnx_vs_torch": 1.0,
+        "mc_graph_is_stochastic": true,
+        "max_abs_cam_diff_exported_vs_eager": 0.0
+      },
+      "metrics": {
+        "test": {
+          "n_patients": 16,
+          "dice": {
+            "mean": 0.7380372416712584,
+            "std": 0.12397280992896059,
+            "n": 16
+          },
+          "iou": {
+            "mean": 0.5985901252971579,
+            "std": 0.1504141773017917,
+            "n": 16
+          },
+          "precision": {
+            "mean": 0.7025915114077549,
+            "std": 0.16226208264421188,
+            "n": 16
+          },
+          "recall": {
+            "mean": 0.8278240171748498,
+            "std": 0.1653101734074043,
+            "n": 16
+          },
+          "dice_tumor_slices": {
+            "mean": 0.6802417954126759,
+            "std": 0.15295841910512525,
+            "n": 16
+          },
+          "fp_slice_rate": {
+            "mean": 0.06726137145539397,
+            "std": 0.06626998244215025,
+            "n": 16
+          },
+          "slice_level": {
+            "n_slices": 501,
+            "n_tumor_slices": 168,
+            "mean_dice_all_slices": 0.8459514974670582,
+            "mean_dice_tumor_slices": 0.6715577394702152,
+            "pooled_dice": 0.773738933482052
+          }
+        },
+        "test_tta": {
+          "n_patients": 16,
+          "dice": {
+            "mean": 0.7422892382510712,
+            "std": 0.12528655192865457,
+            "n": 16
+          },
+          "iou": {
+            "mean": 0.6043897468330914,
+            "std": 0.15309025118611244,
+            "n": 16
+          },
+          "precision": {
+            "mean": 0.7026225481611991,
+            "std": 0.15619826535318732,
+            "n": 16
+          },
+          "recall": {
+            "mean": 0.8324655175899123,
+            "std": 0.16592940201948678,
+            "n": 16
+          },
+          "dice_tumor_slices": {
+            "mean": 0.6776601988065731,
+            "std": 0.15275851574955807,
+            "n": 16
+          },
+          "fp_slice_rate": {
+            "mean": 0.06326438804664586,
+            "std": 0.061547102951430725,
+            "n": 16
+          },
+          "slice_level": {
+            "n_slices": 501,
+            "n_tumor_slices": 168,
+            "mean_dice_all_slices": 0.8477690187256556,
+            "mean_dice_tumor_slices": 0.671025466556866,
+            "pooled_dice": 0.7853026158765792
+          }
+        }
+      },
+      "uncertainty": {
+        "name": "unet_resnet34",
+        "recipe": "cpu-budget",
+        "mc_samples": 10,
+        "dropout_p": 0.2,
+        "dice_deterministic": {
+          "mean": 0.7380372416712584,
+          "std": 0.12397280992896059
+        },
+        "dice_mc_mean": {
+          "mean": 0.7366285511517457,
+          "std": 0.12541738273444378
+        },
+        "pixel_auroc_entropy_vs_error": 0.9078947226872165,
+        "pixel_sample_size": 1002000,
+        "pixel_error_rate": 0.004683632734530938,
+        "slice_spearman_entropy_vs_1_minus_dice": {
+          "rho": 0.0327275790832621,
+          "p": 0.6736501769224164,
+          "n_slices": 168
+        },
+        "ece_deterministic": 0.002615534973898349,
+        "ece_mc_mean": 0.0051631285311717415
+      }
+    }
+  }
+}

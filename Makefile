@@ -104,3 +104,8 @@ readme-assets:     # banner, tagline, before/after GIF from real slices + the ex
 
 demo:              # docs/assets/demo.gif from the running stack (make api + make web, or compose)
 	$(PY) scripts/record_demo.py --base-url http://localhost:3000
+
+# ---- hosted demo -----------------------------------------------------------------------
+.PHONY: deploy-models
+deploy-models:     # copy the ResNet34 serving files into deploy/models (baked into the Render image)
+	cp models/manifest.json models/unet_resnet34.onnx models/unet_resnet34_mc.onnx deploy/models/
